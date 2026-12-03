@@ -24,7 +24,8 @@
   });
 
   function ready() {
-    if (/crm-thank-you/.test(location.pathname)) dataLayer.push({ event: 'crm_enquiry' });
+    // Google Ads conversion "CRM enquiry": only on the thank-you page shown after the ad form
+    if (/crm-thank-you/.test(location.pathname)) gtag('event', 'conversion', { send_to: 'AW-18610608355/KyENCKn4oMQdEOOxnapF' });
     if (saved) return;
     var bar = document.createElement('div');
     bar.setAttribute('role', 'region');
