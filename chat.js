@@ -22,7 +22,16 @@
 .zx-form button,.zx-lead button{border:0;border-radius:999px;background:#000;color:#eeffff;padding:0 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;min-height:42px}
 .zx-lead{display:flex;flex-direction:column;gap:8px;padding:12px;background:#c0d2c1}
 .zx-lead input{background:#fff;flex:none}
-.zx-note{font-size:11px;opacity:.6;text-align:center;padding:0 12px 8px;background:#fff}`;
+.zx-note{font-size:11px;opacity:.6;text-align:center;padding:0 12px 8px;background:#fff}
+.zx-hi{position:fixed;right:20px;bottom:94px;z-index:199;width:min(290px,calc(100vw - 40px));background:#fff;color:#000;border-radius:20px 20px 6px 20px;box-shadow:0 20px 50px rgba(0,0,0,.22);font:15px/1.45 Inter,system-ui,sans-serif;animation:zx-hi .55s cubic-bezier(.2,.9,.3,1.4) both}
+.zx-hi[hidden]{display:none}
+.zx-hi-open{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 38px 16px 18px;font:inherit;color:inherit;cursor:pointer}
+.zx-hi-open b{display:block;font:700 15.5px 'DM Sans',sans-serif;margin-bottom:2px}
+.zx-hi-x{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:none;font-size:19px;line-height:1;cursor:pointer;color:#555}
+.zx-hi-x:hover{background:#f1f2f4}
+.zx-btn .zx-dot{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#ff4d4d;border:2px solid #fff}
+@keyframes zx-hi{from{opacity:0;transform:translateY(16px) scale(.85)}}
+@media(prefers-reduced-motion:reduce){.zx-hi{animation:none}}`;
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   document.head.appendChild(el('style', '', css));
@@ -140,4 +149,19 @@
   btn.onclick = () => toggle(box.hidden);
   box.querySelector('.zx-head button').onclick = () => toggle(false);
   box.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  /* greeting bubble: appears shortly after arrival, once per visit */
+  const seen = () => { try { return sessionStorage.getItem('zx-greeted') === '1'; } catch (e) { return false; } };
+  const markSeen = () => { try { sessionStorage.setItem('zx-greeted', '1'); } catch (e) { /* storage unavailable */ } };
+  const hi = el('div', 'zx-hi');
+  hi.hidden = true;
+  hi.setAttribute('role', 'status');
+  hi.innerHTML = '<button type="button" class="zx-hi-open"><b>Hi there 👋</b>Looking for a website, CRM or app? Ask me anything.</button><button type="button" class="zx-hi-x" aria-label="Dismiss message">×</button>';
+  document.body.append(hi);
+  const dot = el('span', 'zx-dot');
+  const hideHi = () => { hi.hidden = true; dot.remove(); markSeen(); };
+  hi.querySelector('.zx-hi-open').onclick = () => { hideHi(); toggle(true); };
+  hi.querySelector('.zx-hi-x').onclick = hideHi;
+  if (/[?&]greet\b/.test(location.search)) { try { sessionStorage.removeItem('zx-greeted'); } catch (e) { /* ignore */ } }
+  if (!seen()) setTimeout(() => { if (box.hidden && !seen()) { hi.hidden = false; btn.append(dot); } }, 2500);
+  btn.addEventListener('click', hideHi);
 })();

@@ -207,7 +207,7 @@ document.querySelectorAll('#folio .pf .art').forEach((a,i)=>{a.innerHTML=ART[ART
 /* industries: add an illustration to each panel */
 (()=>{const pane=document.querySelector('#indPane');if(!pane)return;
  const dr=()=>{const i=[...document.querySelectorAll('#indNav button')].findIndex(b=>b.classList.contains('on'));
-  if(!pane.querySelector('.ind-ill')){const d=document.createElement('div');d.className='ind-ill';const IM=['ind-realestate','ind-tourism','ind-healthcare','ind-retail','ind-services','ind-hospitality'][i];if(IM){d.classList.add('ind-photo');d.innerHTML='<img src="images/'+IM+'.webp" alt="'+(document.querySelectorAll('#indNav button')[i]?.innerText.trim()||'Industry')+' CRM dashboard" loading="lazy">'}else d.innerHTML=ART[ARTK[Math.max(i,0)%5]];pane.firstElementChild.append(d)}};
+  if(!pane.querySelector('.ind-ill')){const d=document.createElement('div');d.className='ind-ill';const IM=['ind-realestate-live','ind-tourism','ind-healthcare','ind-retail','ind-services','ind-hospitality'][i];if(IM){d.classList.add('ind-photo');d.innerHTML='<img src="images/'+IM+'.webp" alt="'+(document.querySelectorAll('#indNav button')[i]?.innerText.trim()||'Industry')+' CRM dashboard" loading="lazy">'}else d.innerHTML=ART[ARTK[Math.max(i,0)%5]];pane.firstElementChild.append(d)}};
  new MutationObserver(dr).observe(pane,{childList:true});dr()})();
 
 /* ---------- real photos ---------- */
@@ -221,3 +221,11 @@ document.querySelectorAll('#folio .pf .art').forEach((a,i)=>{a.innerHTML=`<img c
 
 /* hero dashboard tilt on scroll */
 (()=>{const d=document.querySelector('#h3dash');if(!d)return;const f=()=>{const y=Math.min(scrollY,600);d.style.transform='perspective(1600px) rotateX('+Math.max(0,22-y/24)+'deg) translateY('+(-y*0.08)+'px)'};f();addEventListener('scroll',f,{passive:true})})();
+
+/* main menu: close on outside click or Escape, keep button state in sync */
+(()=>{const m=document.querySelector('#links.mm'),b=document.querySelector('#burger');if(!m||!b)return;
+ const sync=()=>b.setAttribute('aria-expanded',m.classList.contains('open'));
+ new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',e=>{if(!m.contains(e.target)&&!b.contains(e.target))m.classList.remove('open')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){m.classList.remove('open');b.focus()}});
+})();
