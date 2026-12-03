@@ -115,3 +115,6 @@ body.v3 .burger[aria-expanded="true"]{background:#1f1f1f}body.v3 .burger[aria-ex
  body.v3 .nav .links.mm .mm-card{padding:8px}body.v3 .mm-card i{width:40px;height:40px}body.v3 .mm-card small{display:none}
  body.v3 .mm-foot{flex-wrap:wrap}body.v3 .mm-foot>div{width:100%}body.v3 .nav .links.mm .mm-foot a{flex:1;text-align:center}
 }
+/* legal text */
+body.v3 .post-body p:first-child{font-size:20px}
+body.v3 .post-body h2{font-size:clamp(22px,2.4vw,28px);margin:40px 0 12px}
