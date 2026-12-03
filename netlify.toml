@@ -2,6 +2,17 @@
   command = "echo 'Static site - no build step'"
   publish = "."
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# keep function source from being served as a static file
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
 # ---- old Next.js routes -> new static pages ----
 [[redirects]]
   from = "/privacy-policy"
