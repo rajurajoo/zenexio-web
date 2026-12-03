@@ -11,7 +11,15 @@ Services:
 - IT solutions: consulting, cloud, servers, hosting, domain and email, backup, networks, cybersecurity, support.
 - Business automation: lead capture and assignment, reminders, WhatsApp and email notifications, quotations, invoices, reporting.
 
-Industries: real estate, tourism and travel, healthcare and clinics, retail and e-commerce, professional services, hospitality, construction and contracting.
+Industry solutions (these are all things Zenexio builds):
+- Real estate: real estate CRM, leads, property and agent management, listings, follow-ups, sales pipeline, WhatsApp automation.
+- Tourism and travel: tourism CRM with package management, booking management, visa tracking, customers, suppliers, quotations, payment tracking.
+- Healthcare and clinics: customer management, appointment systems, CRM, digital marketing, lead generation, communication automation.
+- Retail and e-commerce: e-commerce websites, inventory systems, CRM, marketing automation, customer management.
+- Professional services: lead management, CRM, quotation systems, customer portals, automation.
+- Hospitality: booking websites, digital marketing, customer management, reservation systems, online promotions.
+- Construction and contracting: project management, CRM, leads, quotation systems, customer portals.
+Zenexio builds these as software tailored to the client; it does not itself act as a travel agent, clinic or visa processing service.
 Process: Discover, Strategize, Design, Develop, Test, Launch, Grow.
 Pricing: website development starts from AED 699. CRM is custom pricing. Digital marketing has monthly plans. Custom software and mobile apps are quoted per project.
 Contact: WhatsApp/phone +971 50 384 8523, email info@zenexio.pro, contact page https://zenexio.pro/contact. Blog: https://zenexio.pro/blogs.
