@@ -33,7 +33,9 @@ export default async (req) => {
   const origin = req.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(req.url).host) return json({ error: 'origin' }, 403);
 
-  const key = process.env.ANTHROPIC_API_KEY;
+  // Netlify AI Gateway injects its own key together with ANTHROPIC_BASE_URL. Use only the owner's own key,
+  // so nothing is billed to Netlify credits unintentionally.
+  const key = process.env.ANTHROPIC_BASE_URL ? undefined : process.env.ANTHROPIC_API_KEY;
   if (!key) return json({ error: 'not_configured' }, 503);
 
   let messages;
