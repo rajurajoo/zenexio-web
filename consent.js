@@ -17,6 +17,13 @@
   s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
   document.head.appendChild(s);
 
+  // Google Analytics 4 (follows the same consent settings)
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-HQJWLWM4JR';
+  document.head.appendChild(ga);
+  gtag('config', 'G-HQJWLWM4JR');
+
   // events used for conversion counting
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
@@ -31,7 +38,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Cookie choice');
     bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:640px;margin:0 auto;background:#111;color:#fff;border-radius:16px;padding:16px 18px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:10px;align-items:center';
-    bar.innerHTML = '<span style="flex:1 1 280px">We use Google cookies to measure our advertising, only if you accept. <a href="/privacy" style="color:#c9ef81">Privacy Policy</a></span>';
+    bar.innerHTML = '<span style="flex:1 1 280px">We use Google cookies to measure website visits and our advertising, only if you accept. <a href="/privacy" style="color:#c9ef81">Privacy Policy</a></span>';
     [['Decline', 'no', '#333', '#fff'], ['Accept', 'yes', '#c9ef81', '#000']].forEach(function (o) {
       var b = document.createElement('button');
       b.type = 'button';
