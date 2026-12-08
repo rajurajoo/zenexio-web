@@ -1,7 +1,7 @@
 // Zenexio website assistant. The API key lives only in Netlify's environment variables.
 const MODEL = process.env.CHAT_MODEL || 'claude-haiku-4-5-20251001';
 
-const SYSTEM = `You are the website assistant for Zenexio (zenexio.pro), a technology and digital solutions company in Dubai, UAE.
+const SYSTEM = `You are the website assistant for Zenexio (legal name Zenexio FZ LLC, zenexio.pro), a technology and digital solutions company in Dubai, UAE.
 
 Services:
 - Web development: corporate, business, e-commerce, booking, real estate, tourism and portfolio websites, landing pages, WordPress, custom web applications, redesign, maintenance, speed optimisation, integrations.
