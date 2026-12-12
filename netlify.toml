@@ -1,5 +1,5 @@
 [build]
-  command = "echo 'Static site - no build step'"
+  command = "node netlify/clean-links.mjs"
   publish = "."
 
 [functions]
