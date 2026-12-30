@@ -123,7 +123,7 @@ net('#net');net('#net2');
 $('#form').onsubmit=async e=>{e.preventDefault();const form=e.target,fd=new FormData(form);fd.set('source',location.href);
  const btn=form.querySelector('button[type=submit]'),ok=$('#ok');btn.disabled=true;
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});
-  if(!r.ok)throw new Error(r.status);ok.textContent='Thank you! We have received your request and will reply within one business day.';ok.hidden=false;form.reset()}
+  if(!r.ok)throw new Error(r.status);ok.textContent='Thank you! We have received your request and will reply within one business day.';ok.hidden=false;form.reset();if(window.fbq)fbq('track','Lead')}
  catch(_){const body=`Name: ${fd.get('name')}
 Email: ${fd.get('email')}
 Interested in: ${fd.get('service')}
